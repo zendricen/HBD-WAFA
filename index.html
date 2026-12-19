@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday — A Special Tribute</title>
+
+    <!-- Google Fonts: Cormorant Garamond (Elegan) & Plus Jakarta Sans (Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background particles -->
+    <div id="particles"></div>
+
+    <!-- MUSIC BUTTON -->
+    <button id="musicButton" class="music-button" aria-label="Toggle Music">
+        ♪
+    </button>
+
+    <audio id="birthdayMusic" loop>
+        <source src="assets/birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SECTION 1: OPENING -->
+    <section id="opening" class="page active">
+        <div class="opening-wrapper">
+            <div class="gift">✨</div>
+            <p class="small-title">A SPECIAL CELEBRATION</p>
+            <h1>
+                Cheers to a New
+                <span>Chapter</span>
+            </h1>
+            <p class="opening-description">
+                Sebuah ruang kecil yang disiapkan khusus untuk merayakan dirimu dan semua hal indah yang menanti di usia yang baru.
+            </p>
+            <button id="startButton" class="primary-button">
+                Buka Kejutan
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: CAKE -->
+    <section id="cakeSection" class="page">
+        <div class="content">
+            <p class="small-title">CHAPTER 01</p>
+            <h2>Meracik Kue Spesial</h2>
+            <p class="description" id="cakeText">
+                Pilih setiap bahan untuk melengkapi kue perayaanmu.
+            </p>
+
+            <div class="cake-wrapper">
+                <div class="cake">
+                    <div class="cake-candle candle-a"><div class="small-flame"></div></div>
+                    <div class="cake-candle candle-b"><div class="small-flame"></div></div>
+                    <div class="cake-candle candle-c"><div class="small-flame"></div></div>
+                    <div class="cream-top"></div>
+                    <div class="cake-layer layer-top"></div>
+                    <div class="cake-layer layer-middle"></div>
+                    <div class="cake-layer layer-bottom"></div>
+                </div>
+            </div>
+
+            <div class="ingredients">
+                <button class="ingredient" data-name="Tepung">
+                    <span class="ingredient-icon">🌾</span>Tepung
+                </button>
+                <button class="ingredient" data-name="Telur">
+                    <span class="ingredient-icon">🥚</span>Telur
+                </button>
+                <button class="ingredient" data-name="Susu">
+                    <span class="ingredient-icon">🥛</span>Susu
+                </button>
+                <button class="ingredient" data-name="Gula">
+                    <span class="ingredient-icon">✨</span>Gula
+                </button>
+                <button class="ingredient" data-name="Strawberry">
+                    <span class="ingredient-icon">🍓</span>Strawberry
+                </button>
+            </div>
+
+            <button id="cakeDoneButton" class="primary-button hidden">
+                Lanjut ke Lilin
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 3: CANDLE -->
+    <section id="candleSection" class="page">
+        <div class="content">
+            <p class="small-title">CHAPTER 02</p>
+            <h2>Nyalakan Lilinnya</h2>
+            <p class="description">
+                Sentuh ketiga lilin untuk menyalakan cahaya di tahun yang baru ini.
+            </p>
+
+            <div class="big-cake">
+                <div class="big-candle" data-candle="1"><div class="big-flame"></div></div>
+                <div class="big-candle" data-candle="2"><div class="big-flame"></div></div>
+                <div class="big-candle" data-candle="3"><div class="big-flame"></div></div>
+                <div class="big-cream"></div>
+                <div class="big-cake-body"></div>
+            </div>
+
+            <p id="candleCounter">0 / 3 lilin menyala</p>
+
+            <button id="blowButton" class="primary-button hidden">
+                Tiup Lilin & Buat Harapan
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 4: BIRTHDAY -->
+    <section id="birthdaySection" class="page">
+        <div class="balloons">
+            <div class="balloon balloon-1"></div>
+            <div class="balloon balloon-2"></div>
+            <div class="balloon balloon-3"></div>
+            <div class="balloon balloon-4"></div>
+            <div class="balloon balloon-5"></div>
+            <div class="balloon balloon-6"></div>
+        </div>
+
+        <div class="birthday-content">
+            <p class="small-title">TODAY IS ALL ABOUT YOU</p>
+            <h1>Happy Birthday</h1>
+            <h2 id="birthdayName">Nama</h2>
+            <div class="message">
+                <p id="typingText"></p>
+            </div>
+            <button id="letterButton" class="primary-button">
+                Baca Surat Untukmu
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 5: LETTER -->
+    <section id="letterSection" class="page">
+        <div class="content">
+            <p class="small-title">A NOTE FOR YOU</p>
+            <h2>Sepucuk Surat</h2>
+
+            <div id="envelope" class="envelope">
+                <div class="envelope-back"></div>
+                <div class="letter">
+                    <h3>Happy Birthday</h3>
+                    <p id="letterText"></p>
+                    <div class="letter-heart">♡</div>
+                </div>
+                <div class="envelope-front"></div>
+            </div>
+
+            <button id="openLetterButton" class="primary-button">
+                Buka Amplop
+            </button>
+
+            <button id="galleryButton" class="primary-button hidden">
+                Lihat Kenangan
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 6: GALLERY -->
+    <section id="gallerySection" class="page">
+        <div class="content gallery-content">
+            <p class="small-title">CAPTURED MOMENTS</p>
+            <h2>Jejak Kenangan</h2>
+            <p class="description">
+                Beberapa potongan momen yang selalu hangat untuk diingat.
+            </p>
+
+            <div class="gallery">
+                <div class="photo-card">
+                    <img src="assets/photo1.jpg" alt="Kenangan 1">
+                    <span>Moment 01</span>
+                </div>
+                <div class="photo-card">
+                    <img src="assets/photo2.jpg" alt="Kenangan 2">
+                    <span>Moment 02</span>
+                </div>
+                <div class="photo-card">
+                    <img src="assets/photo3.jpg" alt="Kenangan 3">
+                    <span>Moment 03</span>
+                </div>
+                <div class="photo-card">
+                    <img src="assets/photo4.jpg" alt="Kenangan 4">
+                    <span>Moment 04</span>
+                </div>
+            </div>
+
+            <button id="finalButton" class="primary-button">
+                Lanjutkan
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 7: FINAL -->
+    <section id="finalSection" class="page">
+        <div class="final-content">
+            <div class="big-heart">♡</div>
+            <p class="small-title">WITH WARMEST WISHES</p>
+            <h1>Happy Birthday</h1>
+            <h2 id="finalName">Nama</h2>
+
+            <p class="final-message">
+                Semoga usia yang baru ini membawa ketenangan, kesehatan, dan pencapaian yang sepadan dengan setiap usahamu.
+            </p>
+            <p class="final-message">
+                Semoga kamu selalu dikelilingi oleh hal-hal baik, tawa yang tulus, dan ruang untuk terus bertumbuh.
+            </p>
+            <p class="final-message">
+                Selamat merayakan hari ini, dan selamat menyambut babak terbaikmu.
+            </p>
+
+            <button id="celebrateButton" class="primary-button">
+                Rayakan Momen Ini ✨
+            </button>
+        </div>
+    </section>
+
+    <div id="confetti"></div>
+    <script src="script.js"></script>
+</body>
+</html>
